@@ -9,7 +9,7 @@ Console.WriteLine();
 Console.WriteLine("Alle taken:");
 foreach (var task in ToDoTask.ReadAll())
 {
-    Console.WriteLine($"Id: {task.Id.ToString().PadLeft(5)}, Description: {task.Description.PadRight(30)}, Assigned:{task.AssignedName?.PadRight(10)}, Created: {task.DateTimeCreated}, Finished: {task.DateTimeFinished}");
+    Console.WriteLine(task.ToString());
 }
 
 // ophalen specifieke taak
@@ -18,12 +18,12 @@ Console.WriteLine("Ophalen alleen taak 5");
 ToDoTask? bestaandeTask = ToDoTask.Read(5);
 if (bestaandeTask != null)
 {
-    Console.WriteLine($"Id: {bestaandeTask.Id.ToString().PadLeft(5)}, Description: {bestaandeTask.Description.PadRight(30)}, Assigned:{bestaandeTask.AssignedName?.PadRight(10)}, Created: {bestaandeTask.DateTimeCreated}, Finished: {bestaandeTask.DateTimeFinished}");
+    Console.WriteLine(bestaandeTask.ToString());
     // update een taak
     Console.WriteLine();
     Console.WriteLine("Assign Rob aan de bierdrinken taak");
     bestaandeTask.AssignPerson("Rob");
-    Console.WriteLine($"Id: {bestaandeTask.Id.ToString().PadLeft(5)}, Description: {bestaandeTask.Description.PadRight(30)}, Assigned:{bestaandeTask.AssignedName?.PadRight(10)}, Created: {bestaandeTask.DateTimeCreated}, Finished: {bestaandeTask.DateTimeFinished}");
+    Console.WriteLine(bestaandeTask.ToString());
 }
 
 
@@ -38,7 +38,7 @@ Console.WriteLine();
 Console.WriteLine("Alle taken (zie de nieuwe taak toegevoegd:");
 foreach (var task in ToDoTask.ReadAll())
 { 
-    Console.WriteLine($"Id: {task.Id.ToString().PadLeft(5)}, Description: {task.Description.PadRight(30)}, Assigned:{task.AssignedName?.PadRight(10)}, Created: {task.DateTimeCreated}, Finished: {task.DateTimeFinished}");
+    Console.WriteLine(task.ToString());
 }
 
 // verwijderen de laatste taak
@@ -50,6 +50,6 @@ deleteTaak.Delete();
 Console.WriteLine("Alle taken (zie de laatste taak weg):");
 foreach (var task in ToDoTask.ReadAll())
 {
-    Console.WriteLine($"Id: {task.Id.ToString().PadLeft(5)}, Description: {task.Description.PadRight(30)}, Assigned:{task.AssignedName?.PadRight(10)}, Created: {task.DateTimeCreated}, Finished: {task.DateTimeFinished}");
+    Console.WriteLine(task.ToString());
 }
 
