@@ -77,6 +77,21 @@ namespace ToDoApi.Controllers
 			}
 		}
 
+		[HttpPut("{id}/finished")]
+		public string PutFinishTask(int id)
+		{
+			ToDoTask? taskToFinish = ToDoTask.Read(id);
+			if (taskToFinish is not null)
+			{
+				taskToFinish.FinishTask();
+				return $"Gelukt! Taak {id} is afgerond.";
+			}
+			else
+			{
+				return TaskNotFoundMessage;
+			}
+		}
+
 		// DELETE api/<ToDoController>/5
 		[HttpDelete("{id}")]
 		public string Delete(int id)
@@ -87,7 +102,7 @@ namespace ToDoApi.Controllers
 				if(task.DateTimeFinished is not null)
 				{
 					task.Delete();
-					return $"Gelukt! Task {id} is verwijdert.";
+					return $"Gelukt! Taak {id} is verwijdert.";
 				}
 				else
 				{
