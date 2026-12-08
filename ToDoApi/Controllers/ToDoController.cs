@@ -9,6 +9,8 @@ namespace ToDoApi.Controllers
 	[ApiController]
 	public class ToDoController : ControllerBase
 	{
+		string TaskNotFoundMessage = "Taak niet gevonden";
+
 		// GET: api/<ToDoController>
 		[HttpGet]
 		public IEnumerable<string> Get()
@@ -45,9 +47,34 @@ namespace ToDoApi.Controllers
 		}
 
 		// PUT api/<ToDoController>/5
-		[HttpPut("{id}")]
-		public void Put(int id, [FromBody] string value)
+		[HttpPut("{id}/description")]
+		public string PutDescription(int id, [FromBody] string description)
 		{
+			ToDoTask? taskToChange = ToDoTask.Read(id);
+			if(taskToChange is not null)
+			{
+				taskToChange.ChangeDescription(description);
+				return $"Gelukt! De nieuwe beschrijving is {taskToChange.Description}.";
+			}
+			else
+			{
+				return TaskNotFoundMessage;
+			}
+		}
+
+		[HttpPut("{id}/name")]
+		public string PutName(int id, [FromBody] string newPerson)
+		{
+			ToDoTask? taskToChange = ToDoTask.Read(id);
+			if(taskToChange is not null)
+			{
+				taskToChange.AssignPerson(newPerson);
+				return $"Gelukt! De taak is nu van {taskToChange.AssignedName}";
+			}
+			else
+			{
+				return TaskNotFoundMessage;
+			}
 		}
 
 		// DELETE api/<ToDoController>/5
@@ -69,7 +96,7 @@ namespace ToDoApi.Controllers
 			}
 			else
 			{
-				return "Taak niet gevonden";
+				return TaskNotFoundMessage;
 			}
 		}
 	}

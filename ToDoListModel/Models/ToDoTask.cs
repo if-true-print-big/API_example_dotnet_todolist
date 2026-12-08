@@ -80,6 +80,11 @@ namespace ToDoListModel.Models
             this.Update();
         }
 
+        public void ChangeDescription(string description)
+        {
+            this.Description = description;
+            this.Update();
+        }
 		public override string ToString()
 		{
 			return $"Id: {this.Id.ToString().PadLeft(5)}, Description: {this.Description.PadRight(30)}, Assigned:{this.AssignedName?.PadRight(10)}, Created: {this.DateTimeCreated}, Finished: {this.DateTimeFinished}";
